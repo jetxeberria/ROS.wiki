@@ -2,5 +2,8 @@
 
 # Welcome to the ROS wiki!
 
-## ROS Installation
-[Full guide](https://github.com/jetxeberria/ROS/wiki/ROS-Installation)
+## Software setup
+
+[ROS Installation](https://github.com/jetxeberria/ROS/wiki/ROS-Installation)
+
+[Gazebo Installation](https://github.com/jetxeberria/ROS/wiki/gazebo-installation)
