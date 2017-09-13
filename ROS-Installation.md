@@ -7,7 +7,7 @@ ___
 
 ## 1.1. Prerequisites
 
-|ROS version|Ubuntu version|Gazebo version|
+|ROS version|Ubuntu version required|Gazebo version associated|
 | --- | --- | --- | 
 | Lunar | Xenial 16.04 | Gazebo 7 |
 | Kinetic | Xenial 16.04 | Gazebo 7 |
