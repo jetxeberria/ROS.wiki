@@ -4,6 +4,6 @@
 
 ## Software setup
 
-[ROS Installation](https://github.com/jetxeberria/ROS/wiki/ROS-Installation)
+[1. ROS Installation](https://github.com/jetxeberria/ROS/wiki/ROS-Installation)
 
-[Gazebo Installation](https://github.com/jetxeberria/ROS/wiki/gazebo-installation)
+[2. Gazebo Installation](https://github.com/jetxeberria/ROS/wiki/gazebo-installation)
