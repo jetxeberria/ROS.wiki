@@ -5,7 +5,7 @@ ___
 
 # 1.2 Gazebo Installation
 
-The installation of Gazebo is implicit in ROS Installation
+The installation of Gazebo is implicit in ROS Desktop-Full Installation
 
 Check it by typing on terminal:
 
