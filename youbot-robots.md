@@ -89,3 +89,18 @@ Type:
 ```
 Type the numbers separated by white-space and press enter at ends.
 
+The terrain is:
+
+![Figure 1-1](https://sites.google.com/site/rosassignmentii/_/rsrc/1456163326656/home/Untitled.png "Figure 1-1")
+
+With constrains:
+
+| obstacle name | color | pose (x, y, yaw) | width(x)*depth(y)*height(z) |
+| --- | --- | --- | --- |
+| obs_1 | red | (2.5, 2.5, 0) | 1 * 1 * 1|
+| obs_2 | green | (5, 1, 0) | 0.75 * 0.75 * 0.75 |
+| obs_3 | blue | (3, 5, 0) | 0.5 * 0.5 * 0.5 |
+| obs_4 | purple | (0, 3, 0) | 0.25 * 0.25 * 0.25 |
+| wall_1, wall_2, wall_3, wall_4 | gray | four corner points (x, y): (-1, 6), (6, 6), (6, -1), (-1, -1) |  |
+
+
