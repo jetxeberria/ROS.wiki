@@ -36,4 +36,56 @@ roslaunch youbot_gazebo_robot youbot.launch
 
 ## 3.1.2 Examples
 
-[3.1.2 Assignment to potential field](https://github.com/hyongju/ROS-assignment-2-potential-field)
+### Assignment to potential field. [Source](https://github.com/hyongju/ROS-assignment-2-potential-field)
+
+Clone git repository in the work directory:
+
+```
+cd ~/catkin_ws/src
+git clone https://github.com/hyongju/ROS-assignment-2-potential-field.git
+```
+
+Comment lines 11 and 113 from ~/catkin_ws/src/ROS-assignment-2-potential-field/CMakeLists.txt
+
+```
+vim ROS-assignment-2-potential-field/CMakeLists.txt
+
+Comment:
+Line 11: #find package(fcl REQUIRED)
+Line 113: #    INCLUDE_DIRS include
+```
+
+In the actual folder (~/catkin_ws) make the catkin environment again to load the ROS-assignment-2-potential-field package in the workspace and load the new made environment:
+
+```
+catkin_make
+source devel/setup.bash
+```
+Change test_youbot.launch file to correctly locate your simple_world.urdf file
+
+```
+vim src/ROS-assignment-2-potential-field/launch/test_youbot.launch
+Line 26: <param name="world_description" command="$(find xacro)/xacro.py $(find sample2)/launch/simple_world.urdf" />
+```
+
+## 3.1.2.1 Execute
+
+**launch** robot world
+
+```
+roslaunch sample2 test_youbot.launch
+```
+
+**interact** with the robot. In another terminal type:
+```
+~/catkin_ws/devel/lib/sample2/sample2_node
+```
+This is an interactive program that asks you for the robot's goal position. The initial position is (0,0)
+To move the robot throw the path set the goals position, set position (5, 5) to see the robot avoid the biggest obstacle.
+
+```
+Type:
+5 5
+```
+Type the numbers separated by white-space and press enter at ends.
+
