@@ -3,7 +3,7 @@
 
 ___
 
-# Gazebo Installation
+# 1.2 Gazebo Installation
 
 The installation of Gazebo is implicit in ROS Installation
 
