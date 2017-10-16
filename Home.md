@@ -16,6 +16,7 @@ ___
 ## 3. ROS examples
 
 
-[3.1 Youbot Robots](https://github.com/jetxeberria/ROS/wiki/youbot-robots)
+[3.1 Youbot Robots](https://github.com/jetxeberria/ROS/wiki/youbot-robots)   
+[3.2 Mybot - Generic robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot)
 
 
