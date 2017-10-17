@@ -1,5 +1,9 @@
 [Index](https://github.com/jetxeberria/ROS/wiki/index)  
-[Home](https://github.com/jetxeberria/ROS/wiki/Home)
+[Home](https://github.com/jetxeberria/ROS/wiki/Home) 
+* [3.2 Mybot - Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#32-mybot---generic-robot-source)  
+  * [3.2.1 Setup new generic simulated model](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#321-setup-new-generic-simulated-model-source-github)  
+  * [3.2.2 Run Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#322-run-generic-robot)  
+
 _____
 
 # 3.2 Mybot - Generic Robot. [Source](http://moorerobots.com/blog/post/6)
