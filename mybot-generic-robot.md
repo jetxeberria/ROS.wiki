@@ -1,10 +1,10 @@
-[Index](https://github.com/jetxeberria/ROS/wiki/index)
+[Index](https://github.com/jetxeberria/ROS/wiki/index)  
 [Home](https://github.com/jetxeberria/ROS/wiki/Home)
 _____
 
 # 3.2 Mybot - Generic Robot. [Source](http://moorerobots.com/blog/post/6)
 
-## 3.2.1 Simulated model. [Source](http://moorerobots.com/blog/post/1) [GitHub](https://github.com/richardw05/mybot_ws)
+## 3.2.1 Setup new generic simulated model. [Source](http://moorerobots.com/blog/post/1) [GitHub](https://github.com/richardw05/mybot_ws)
 
 Goal: Create a URDF model in the Gazebo simulator that is accessible by ROS.
 
@@ -19,13 +19,13 @@ The downloaded files are:
 
 These files represent a catkin workspace already initialized
 
-### 2. Start catkin workspace
+### 2. Build catkin workspace
 Build the work space
 ```
 cd /path/to/project/folder/mybot_ws
 catkin_make
 ```
-Then devel and build folders have been created.
+Then *devel* and *build* folders have been created.
 
 ### 3. Load new environment
 Load the new environment variables, stored in the recently created *devel* folder.
@@ -38,6 +38,57 @@ Including in the ~/.bashrc file
 ```
 echo source /path/to/project/folder/mybot_ws/devel/setup.bash
 ```
+It is important to have **no spaces** in the path stored in .bashrc
 
+### 5. Check the activation
+Check if the program launches
 
+```
+roslaunch mybot_gazebo mybot_world.launch
+```
 
+### 6. Check the environment parameters
+There are some environment parameters that should include the work space path. Check for these parameters:
+* ROS_PACKAGE_PATH
+* LD_LIBRARY_PATH
+* ROSLISP_PACKAGE_DIRECTORIES
+* PKG_CONFIG_PATH
+* CMAKE_PREFIX_PATH
+
+```
+env | grep -e ROS_PACKAGE_PATH -e LD_LIBRARY_PATH -e ROSLISP_PACKAGE_DIRECTORIES -e PKG_CONFIG_PATH -e CMAKE_PREFIX_PATH
+```
+**ROS_PACKAGE_PATH**=/home/jetxeberria/Documents/Studies/UNED_-\_Inteligencia_Artificial/2017-2018/03.Robotica_Perceptual_y_Autonoma/DocumentosdeRoboticaPerceptualYAutonoma/Actividades/Block_3/simulacion/prueba_richardw/mybot_ws/src:/opt/ros/kinetic/share  
+**LD_LIBRARY_PATH**=*/home/jetxeberria/Documents/Studies/UNED_-\_Inteligencia_Artificial/2017-2018/03.Robotica_Perceptual_y_Autonoma/DocumentosdeRoboticaPerceptualYAutonoma/Actividades/Block_3/simulacion/prueba_richardw/mybot_ws/devel/lib*:/opt/ros/kinetic/lib  
+**ROSLISP_PACKAGE_DIRECTORIES**=*/home/jetxeberria/Documents/Studies/UNED_-\_Inteligencia_Artificial/2017-2018/03.Robotica_Perceptual_y_Autonoma/DocumentosdeRoboticaPerceptualYAutonoma/Actividades/Block_3/simulacion/prueba_richardw/mybot_ws/devel/share/common-lisp*  
+**PKG_CONFIG_PATH**=*/home/jetxeberria/Documents/Studies/UNED_-\_Inteligencia_Artificial/2017-2018/03.Robotica_Perceptual_y_Autonoma/DocumentosdeRoboticaPerceptualYAutonoma/Actividades/Block_3/simulacion/prueba_richardw/mybot_ws/devel/lib/pkgconfig*:/opt/ros/kinetic/lib/pkgconfig  
+**CMAKE_PREFIX_PATH**=*/home/jetxeberria/Documents/Studies/UNED_-\_Inteligencia_Artificial/2017-2018/03.Robotica_Perceptual_y_Autonoma/DocumentosdeRoboticaPerceptualYAutonoma/Actividades/Block_3/simulacion/prueba_richardw/mybot_ws/devel*:/opt/ros/kinetic  
+
+### 7. Alternative generation of file structure
+Instead of download the pre-constructed workspace it can be done easily
+
+* Create new project folder. 
+* Initialize workspace {WORKSPACE}_ws
+* Build catkin workspace
+* Create catkin packages
+* Include packages {MODEL}_control, {MODEL}_description, {MODEL}_gazebo
+
+Lets say {WORKSPACE} = nirebot {MODEL} = nirebot
+
+```
+cd /path/to/project
+mkdir -p nirebot_ws/src
+cd nirebot_ws/src
+catkin_init_workspace
+cd ..
+catkin_make
+echo "source /path/to/project/nirebot_ws/devel/setup.bash" >> ~/.bashrc
+```
+To include the catkin packages:
+```
+cd src/
+catkin_create_pkg mybot_control
+catkin_create_pkg mybot_description
+catkin_create_pkg mybot_gazebo
+```
+It still needs to be set launch and config files.
