@@ -92,3 +92,20 @@ catkin_create_pkg mybot_description
 catkin_create_pkg mybot_gazebo
 ```
 It still needs to be set launch and config files.
+
+## 3.2.2 Run Generic Robot
+
+### 1. Gazebo
+In one terminal run Gazebo
+```
+roslaunch mybot_gazebo mybot_world.launch
+```
+### 2. RViz
+In another terminal run RViz
+```
+roslaunch mybot_description mybot_rviz.launch
+```
+By default doesn't appear any robot in RViz and *Global Status: Failed* error appears in the *Displays* side panel.
+
+* In *Fixed Frame* select *odom* option. (*map* selected by default)  
+* Using the *Add* button on the bottom of the Display side panel, add the *RobotModel*  
