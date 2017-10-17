@@ -113,3 +113,17 @@ By default doesn't appear any robot in RViz and *Global Status: Failed* error ap
 
 * In *Fixed Frame* select *odom* option. (*map* selected by default)  
 * Using the *Add* button on the bottom of the Display side panel, add the *RobotModel*  
+
+### 3. Send controller command
+Send a base controller command and ensure that the robot moves in both Gazebo and RViz
+```
+rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.2
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.1"
+```
+The robot should move in circles
