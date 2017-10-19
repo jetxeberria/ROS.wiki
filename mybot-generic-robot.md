@@ -40,7 +40,7 @@ source /path/to/project/folder/mybot_ws/devel/setup.bash
 ### 4. Add new environment by default
 Including in the ~/.bashrc file
 ```
-echo "source "${PWD}"devel/setup.bash" >> ~/.bashrc
+echo "source "${PWD}"/devel/setup.bash" >> ~/.bashrc
 ```
 It is important to have **no spaces** in the path stored in .bashrc
 
