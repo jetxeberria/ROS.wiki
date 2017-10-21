@@ -2,7 +2,8 @@
 [Home](https://github.com/jetxeberria/ROS/wiki/Home) 
 * [3.2 Mybot - Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#32-mybot---generic-robot-source)  
   * [3.2.1 Setup new generic simulated model](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#321-setup-new-generic-simulated-model-source-github)  
-  * [3.2.2 Run Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#322-run-generic-robot)  
+  * [3.2.2 Run Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#322-run-generic-robot) 
+  * [3.2.3 Include sensors](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#323-include-sensors)  
 
 _____
 
@@ -127,3 +128,19 @@ angular:
   z: 0.1"
 ```
 The robot should move in circles
+
+## 3.2.3 Include sensors. [Source](http://moorerobots.com/blog/post/2)
+To include sensors, two files must be modified to include sensors models.
+
+* mybot.xacro - Add the sensor model
+* mybot.gazebo - Add the sensor plugin
+
+These files are located at "/catkin_workspace/path/src/mybot_description/urdf/"
+
+An example of a source model with a laser and a camera can be implemented by cloning:
+
+```
+git clone -b base_sensors https://github.com/richardw05/mybot_ws.git
+```
+And building the workspace and sourcing it as following the steps of point 3.2.1 and 3.2.2
+
