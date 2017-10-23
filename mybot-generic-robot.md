@@ -5,6 +5,7 @@
   * [3.2.2 Run Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#322-run-generic-robot) 
   * [3.2.3 Include sensors](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#323-include-sensors-source) 
   * [3.2.4 Navigation](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#324-navigation-source)  
+  * [3.2.5 Adapting world](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#325-adapting-world-source)  
 
 _____
 
@@ -200,3 +201,41 @@ Line 87: sensor type="<b>ray</b>" name="head_hokuyo_sensor"
 Line 115: plugin name="gazebo_ros_head_hokuyo_controller" filename="<b>libgazebo_ros_laser.so</b>"
 </pre>
 
+## 3.2.5 Adapting world
+We want to close the world. First load the turtlebot_playground to have a reference to enclose.
+```
+roslaunch mybot_gazebo mybot_world.launch
+```
+### Create closed place model
+* In Gazebo go to 'Edit' > 'Building Editor' 
+Create walls drawing in the white sketch and find the relative location to the worlds other objects. Set 4 walls to enclose all objects. 
+* Select 'Wall' > Click on the sketch > Single click to continuous building > Double click to finish building
+* In 'Add textures' select 'Wood' > Click on the walls 3D representation to paint
+* Give a name to the model. 'Model name:' 'closed_world'
+* In 'File' > 'Save as' > 'closed_world'
+* Stored by default on '~/building_editor_models/'
+* Open '~/building_editor_models/closed_world/model.sdf'
+
+### Update mybot world model
+
+* Copy the default project world file stored on '~/mybot_ws/src/mybot_gazebo/world' 
+* It is call by '~/mybot_ws/src/mybot_gazebo/launch/mybot_world.launch', by default 'turtlebot_playground.world'
+* Rename the copy to 'closed_turtlebot_playground.world'
+* Edit the new world by adding the closed place model, copy the contents of 'model.sdf' in 'closed_turtlebot_playground.world' at line 27 (above the other models in order to avoid construction errors). Ignore the first two and the last lines of 'model.sdf' 
+```
+### Run the new world
+
+* Modify the world launch file 'mybot_world.launch'
+<pre>
+Line 12: arg name="world_name" value="$(find mybot_gazebo)/worlds/<b>turtlebot_playground.world</b>"
+</pre>
+To
+<pre>
+Line 12: arg name="world_name" value="$(find mybot_gazebo)/worlds/<b>closed_turtlebot_playground.world</b>"
+</pre>
+
+* Run the world
+
+```
+roslaunch mybot_gazebo mybot_world.launch
+```
