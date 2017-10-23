@@ -4,7 +4,7 @@
   * [3.2.1 Setup new generic simulated model](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#321-setup-new-generic-simulated-model-source-github)  
   * [3.2.2 Run Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#322-run-generic-robot) 
   * [3.2.3 Include sensors](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#323-include-sensors-source) 
-  * [3.2.4 Navigation](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#324-navigation)  
+  * [3.2.4 Navigation](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#324-navigation-source)  
 
 _____
 
