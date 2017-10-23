@@ -222,7 +222,7 @@ Create walls drawing in the white sketch and find the relative location to the w
 * It is call by '~/mybot_ws/src/mybot_gazebo/launch/mybot_world.launch', by default 'turtlebot_playground.world'
 * Rename the copy to 'closed_turtlebot_playground.world'
 * Edit the new world by adding the closed place model, copy the contents of 'model.sdf' in 'closed_turtlebot_playground.world' at line 27 (above the other models in order to avoid construction errors). Ignore the first two and the last lines of 'model.sdf' 
-```
+
 ### Run the new world
 
 * Modify the world launch file 'mybot_world.launch'
