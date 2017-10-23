@@ -157,14 +157,23 @@ Building the workspace and sourcing it as following the steps of point 3.2.1 and
 Execute in different terminals:
 
 ### Launch the system
+
 In terminal 1: launch the Gazebo world
+```
 roslaunch mybot_gazebo mybot_world.launch
+```
 In terminal 2: start map building 
+```
 roslaunch mybot_navigation gmapping_demo.launch
+```
 In terminal 3: launch rviz and set the following parameters
+```
 roslaunch mybot_description mybot_rviz_gmapping.launch
+```
 In terminal 4: start teleop 
+```
 roslaunch mybot_navigation mybot_teleop.launch
+```
 
 ### Saving the map
 In terminal 5:
