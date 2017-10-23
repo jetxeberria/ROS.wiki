@@ -3,7 +3,8 @@
 * [3.2 Mybot - Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#32-mybot---generic-robot-source)  
   * [3.2.1 Setup new generic simulated model](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#321-setup-new-generic-simulated-model-source-github)  
   * [3.2.2 Run Generic Robot](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#322-run-generic-robot) 
-  * [3.2.3 Include sensors](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#323-include-sensors-source)  
+  * [3.2.3 Include sensors](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#323-include-sensors-source) 
+  * [3.2.4 Navigation](https://github.com/jetxeberria/ROS/wiki/mybot-generic-robot#324-navigation)  
 
 _____
 
@@ -142,5 +143,60 @@ An example of a source model with a laser and a camera can be implemented by clo
 ```
 git clone -b base_sensors https://github.com/richardw05/mybot_ws.git
 ```
-And building the workspace and sourcing it as following the steps of point 3.2.1 and 3.2.2
+Building the workspace and sourcing it as following the steps of point 3.2.1 and 3.2.2
+
+## 3.2.4 Navigation. [Source](http://moorerobots.com/blog/post/3)
+
+Clone the repository
+```
+git clone -b navigation https://github.com/richardw05/mybot_ws.git
+```
+Building the workspace and sourcing it as following the steps of point 3.2.1 and 3.2.2
+ 
+Execute in different terminals:
+
+### Launch the system
+In terminal 1: launch the Gazebo world
+roslaunch mybot_gazebo mybot_world.launch
+In terminal 2: start map building 
+roslaunch mybot_navigation gmapping_demo.launch
+In terminal 3: launch rviz and set the following parameters
+roslaunch mybot_description mybot_rviz_gmapping.launch
+In terminal 4: start teleop 
+roslaunch mybot_navigation mybot_teleop.launch
+
+### Saving the map
+In terminal 5:
+rosrun map_server map_saver -f ~/mybot_ws/src/mybot_navigation/maps/test_map
+
+### Loading the map
+Close all previous terminals
+
+ In Terminal 1, launch the Gazebo world
+```
+roslaunch mybot_gazebo mybot_world.launch
+```
+
+In Terminal 2, start map building
+```
+roslaunch mybot_navigation amcl_demo.launch
+```
+
+In Terminal 3, launch rviz
+```
+roslaunch mybot_description mybot_rviz_amcl.launch
+```
+
+- Note: The laser plugin must be modified in:
+
+<pre>
+Line 87: sensor type="<b>gpu_ray</b>" name="head_hokuyo_sensor"
+Line 115: plugin name="gazebo_ros_head_hokuyo_controller" filename="<b>libgazebo_ros_gpu_laser.so</b>"
+</pre>
+
+To
+<pre>
+Line 87: sensor type="<b>ray</b>" name="head_hokuyo_sensor" 
+Line 115: plugin name="gazebo_ros_head_hokuyo_controller" filename="<b>libgazebo_ros_laser.so</b>"
+</pre>
 
