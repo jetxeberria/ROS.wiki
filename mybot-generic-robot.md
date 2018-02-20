@@ -144,7 +144,7 @@ An example of a source model with a laser and a camera can be implemented by clo
 ```
 git clone -b base_sensors https://github.com/richardw05/mybot_ws.git
 ```
-Building the workspace and sourcing it as following the steps of point 3.2.1 and 3.2.2
+Build the workspace and source it following the steps of point 3.2.1 and 3.2.2
 
 ## 3.2.4 Navigation. [Source](http://moorerobots.com/blog/post/3)
 
@@ -152,7 +152,7 @@ Clone the repository
 ```
 git clone -b navigation https://github.com/richardw05/mybot_ws.git
 ```
-Building the workspace and sourcing it as following the steps of point 3.2.1 and 3.2.2
+Build the workspace and source it following the steps of point 3.2.1 and 3.2.2
  
 Execute in different terminals:
 
