@@ -10,7 +10,8 @@ ___
 
 ## 2. Managing ROS
 
-[2.1 Setup a catkin workspace](https://github.com/jetxeberria/ROS/wiki/setup-catkin-workspace)    
+[2.1 Setup a catkin workspace](https://github.com/jetxeberria/ROS/wiki/setup-catkin-workspace)     
+[2.2 Include catkin package](https://github.com/jetxeberria/ROS/wiki/include-catkin-package)    
 
 
 ## 3. ROS examples
