@@ -32,5 +32,6 @@ To work within this workspace continuously include the source command in the .ba
 echo "source /home/jetxeberria/catkin_ws/devel/setup.bash" >> ~/.bashrc
 ```
 
+***Catkin workspace is still not initialized!!***
 ___
 [Go up](https://github.com/jetxeberria/ROS/setup-catkin-workspace)
